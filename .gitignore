@@ -1,1 +1,27 @@
-.tours/**
+# ignoring python cache and build artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# ignoring virtual environments
+.venv/
+venv/
+env/
+
+# ignoring pytest and editor noise
+.pytest_cache/
+.vscode/
+.idea/
+
+# ignoring downloaded datasets, thesis PDFs, sqlite dbs, and wal/snapshot files
+data/
+*.db
+*.sqlite
+*.wal
+*.snapshot
+
+# ignoring OS junk
+.DS_Store
+Thumbs.db
