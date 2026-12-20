@@ -25,3 +25,6 @@ data/
 # ignoring OS junk
 .DS_Store
 Thumbs.db
+
+.tours/**
+.tours/
