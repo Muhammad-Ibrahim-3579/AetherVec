@@ -49,3 +49,6 @@ class TopK:
 
     def __len__(self) -> int:
         return self._heap.size()
+    
+    def worst_distance(self) -> float:
+        return self._heap.peek()[0]
