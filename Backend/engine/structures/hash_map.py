@@ -2,7 +2,7 @@ class _Node:
     def __init__(self, key, value):
         self.key = key
         self.value = value
-        self.next = None
+        self.next: "_Node | None" = None
 
 
 class HashMap:
@@ -13,7 +13,7 @@ class HashMap:
             raise ValueError('Capacity must be a positive whole number')
         self.capacity = capacity
         self.count = 0
-        self.buckets = [None] * capacity
+        self.buckets: list[_Node | None] = [None] * capacity
 
     def _hash(self, key):
         if type(key) is int:
