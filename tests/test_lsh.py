@@ -5,7 +5,7 @@ import pytest
 
 from Backend.engine.indexes.brute_force import BruteForceIndex
 from Backend.engine.indexes.lsh import LSHIndex
-from Backend.engine.recall import recall_at_k
+from Backend.evaluation.recall import recall_at_k
 
 
 def _random_vectors(n: int, dim: int, seed: int = 123):

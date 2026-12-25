@@ -42,7 +42,7 @@ def test_hnsw_recall_at_10_on_5k_vectors() -> None:
     n_base = 5000
     n_queries = 50
 
-    hnsw = HNSWIndex(M=16, ef_construction=100, ef_search=50, use_heuristic=True, seed=42)
+    hnsw = HNSWIndex(m=16, ef_construction=100, seed=42)
     oracle = _BruteForceOracle()
 
     for i in range(n_base):
@@ -58,7 +58,7 @@ def test_hnsw_recall_at_10_on_5k_vectors() -> None:
 
 def test_hnsw_filtered_search_respects_allowed() -> None:
     rng = random.Random(7)
-    hnsw = HNSWIndex(M=8, ef_construction=50, ef_search=50, use_heuristic=True, seed=7)
+    hnsw = HNSWIndex(m=8, ef_construction=50, seed=7)
     allowed: Set[str] = set()
 
     for i in range(200):
@@ -67,7 +67,8 @@ def test_hnsw_filtered_search_respects_allowed() -> None:
         if i % 5 == 0:
             allowed.add(doc_id)
 
-    res = hnsw.search([0.0] * 8, k=10, allowed=allowed, ef=50)
+    print(f"Allowed: {allowed}")
+    res = hnsw.search([0.0] * 8, k=10, allowed=allowed)
     assert len(res) == 10
     assert all(doc_id in allowed for doc_id, _ in res)
     assert hnsw.search([0.0] * 8, k=5, allowed=set()) == []
