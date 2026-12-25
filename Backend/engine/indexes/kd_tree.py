@@ -2,6 +2,7 @@ from __future__ import annotations
 import math
 from typing import Dict, List, Optional, Sequence, Set, Tuple
 
+from Backend.engine.indexes.base_index import BaseIndex
 from Backend.engine.structures.stack import Stack
 from Backend.engine.structures.top_k import TopK
 from Backend.engine.validation import validate_allowed, validate_doc_id, validate_k, validate_vector
@@ -29,7 +30,7 @@ class _KDNode:
         self.right = right
 
 
-class KDTreeIndex:
+class KDTreeIndex(BaseIndex):
     def __init__(self, dim: Optional[int] = None) -> None:
         self._dim: Optional[int] = dim
         self._items: List[Tuple[str, Tuple[float, ...]]] = []
